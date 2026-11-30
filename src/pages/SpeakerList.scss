@@ -46,3 +46,66 @@
     padding: 0;
   }
 }
+
+.ion-palette-dark #speaker-list {
+  .speaker-card {
+    --background: rgba(14, 21, 42, 0.88);
+    border: 1px solid rgba(0, 240, 255, 0.16);
+    border-radius: 16px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+
+    &:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 240, 255, 0.44);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.56), 0 0 24px rgba(0, 240, 255, 0.16);
+    }
+  }
+
+  .speaker-card .speaker-item {
+    --background: linear-gradient(135deg, rgba(18, 28, 56, 0.92) 0%, rgba(14, 19, 40, 0.88) 100%);
+    --padding-top: 8px;
+    --padding-bottom: 8px;
+  }
+
+  .speaker-card ion-avatar {
+    width: 52px;
+    height: 52px;
+    padding: 2px;
+    background: linear-gradient(135deg, #00f0ff 0%, #9d6bff 55%, #ff2bd6 100%);
+    box-shadow: 0 0 14px rgba(0, 240, 255, 0.35);
+
+    img {
+      border: 2px solid #0e152b;
+    }
+  }
+
+  .speaker-card .speaker-item h2 {
+    color: #f4f8ff;
+    font-weight: 700;
+  }
+
+  .speaker-card .speaker-item p {
+    color: #8ea6d6;
+  }
+
+  .speaker-card ion-card-content ion-list {
+    border-top: 1px solid rgba(0, 240, 255, 0.14);
+    background: transparent;
+  }
+
+  .speaker-card ion-card-content ion-item {
+    --background: transparent;
+    --background-hover: rgba(0, 240, 255, 0.08);
+
+    h3 {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: #cfe0ff;
+    }
+
+    &:last-of-type h3 {
+      color: #00f0ff;
+      font-weight: 600;
+    }
+  }
+}
