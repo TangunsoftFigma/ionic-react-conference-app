@@ -15,3 +15,25 @@
 .support-form {
   padding: 16px;
 }
+
+.ion-palette-dark #support-page {
+  .support-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .support-logo img {
+    filter: hue-rotate(-18deg) saturate(1.35) brightness(1.18) drop-shadow(0 0 22px rgba(0, 240, 255, 0.58));
+  }
+
+  .support-form {
+    max-width: 460px;
+    margin: 0 auto 32px;
+    padding: 24px;
+    border-radius: 20px;
+    background: rgba(14, 21, 42, 0.82);
+    border: 1px solid rgba(0, 240, 255, 0.18);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.52), 0 0 24px rgba(0, 240, 255, 0.08);
+  }
+}

@@ -4,6 +4,7 @@ import type { PropsWithChildren } from 'react';
 import { useContext, useEffect } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
+import { AppContext } from '../data/AppContext';
 import type { ConfirmLeave } from '../data/LeaveGuardContext';
 import { useLeaveGuard } from '../data/LeaveGuardContext';
 import { LeaveGuardProvider } from '../data/LeaveGuardProvider';
@@ -98,15 +99,22 @@ describe('Menu', () => {
   });
 
   it('toggles dark mode', async () => {
-    renderWithState(<Menu />, { state: makeState() });
-    const toggle = (await screen.findByText('Dark Mode')) as HTMLIonToggleElement;
-    expect(toggle.checked).toBe(false);
+    const DarkModeStatus = () => <output>{String(useContext(AppContext).state.user.darkMode)}</output>;
+    renderWithState(
+      <>
+        <Menu />
+        <DarkModeStatus />
+      </>,
+      { state: makeState() },
+    );
+    const toggle = await screen.findByText('Dark Mode');
+    expect(screen.getByRole('status')).toHaveTextContent('true');
 
     fireEvent.click(toggle);
-    await waitFor(() => expect(toggle.checked).toBe(true));
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('false'));
 
     fireEvent.click(toggle);
-    await waitFor(() => expect(toggle.checked).toBe(false));
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('true'));
   });
 
   it('asks the page that is showing before opening another page', async () => {
