@@ -29,3 +29,25 @@
 .ios .session-list-filter ion-checkbox {
   color: var(--ion-color-primary);
 }
+
+/*
+ * Neon Dark Session Filter
+ */
+.ion-palette-dark .session-list-filter ion-toolbar ion-button {
+  --color: #00f0ff;
+  font-family: var(--neon-font-display);
+  font-weight: 600;
+}
+
+.ion-palette-dark .session-list-filter ion-item {
+  --background: rgba(15, 22, 44, 0.78);
+  --border-color: rgba(0, 240, 255, 0.1);
+}
+
+.ion-palette-dark .session-list-filter ion-checkbox {
+  --checkmark-color: #00f0ff;
+}
+
+.ion-palette-dark .session-list-filter ion-icon {
+  color: #7c95c8;
+}

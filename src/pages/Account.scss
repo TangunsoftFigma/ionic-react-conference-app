@@ -4,3 +4,26 @@
     border-radius: 50%;
   }  
 }
+
+.ion-palette-dark #account-page {
+  img {
+    padding: 3px;
+    background: linear-gradient(135deg, #00f0ff 0%, #9d6bff 55%, #ff2bd6 100%);
+    box-shadow: 0 0 28px rgba(0, 240, 255, 0.42), 0 0 44px rgba(255, 43, 214, 0.18);
+  }
+
+  h2 {
+    color: #f4f8ff;
+    font-weight: 700;
+    text-shadow: 0 0 14px rgba(0, 240, 255, 0.35);
+  }
+
+  ion-list {
+    max-width: 480px;
+    margin: 20px auto;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 240, 255, 0.18);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+  }
+}

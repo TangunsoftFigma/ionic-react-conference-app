@@ -96,6 +96,10 @@ const IonicApp: React.FC<IonicAppProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  useEffect(() => {
+    document.documentElement.classList.toggle('ion-palette-dark', darkMode);
+  }, [darkMode]);
+
   return schedule.groups.length === 0 ? (
     <div></div>
   ) : (

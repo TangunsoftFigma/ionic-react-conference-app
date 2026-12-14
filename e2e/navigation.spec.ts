@@ -290,7 +290,7 @@ test.describe('Navigation', () => {
 
   test('the dark mode toggle switches the dark palette', async ({ page }) => {
     const app = page.locator('ion-app');
-    await expect(app).not.toHaveClass(/ion-palette-dark/);
+    await expect(app).toHaveClass(/ion-palette-dark/);
 
     const menu = await openMenu(page);
     const toggle = menu.getByRole('switch', { name: 'Dark Mode' });
@@ -298,13 +298,13 @@ test.describe('Navigation', () => {
     const toggleHost = menu.locator('ion-toggle');
     await toggleHost.click();
 
-    await expect(toggle).toBeChecked();
-    await expect(app).toHaveClass(/ion-palette-dark/);
+    await expect(toggle).not.toBeChecked();
+    await expect(app).not.toHaveClass(/ion-palette-dark/);
 
     await toggleHost.click();
 
-    await expect(toggle).not.toBeChecked();
-    await expect(app).not.toHaveClass(/ion-palette-dark/);
+    await expect(toggle).toBeChecked();
+    await expect(app).toHaveClass(/ion-palette-dark/);
   });
 
   test('the dark mode toggle is in the menu while logged in', async ({ page }) => {
@@ -316,7 +316,7 @@ test.describe('Navigation', () => {
     await expect(toggle).toBeVisible();
     await menu.locator('ion-toggle').click();
 
-    await expect(toggle).toBeChecked();
-    await expect(page.locator('ion-app')).toHaveClass(/ion-palette-dark/);
+    await expect(toggle).not.toBeChecked();
+    await expect(page.locator('ion-app')).not.toHaveClass(/ion-palette-dark/);
   });
 });
